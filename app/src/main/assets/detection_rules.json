@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "comment": "Power-menu detection rules. Editable without code changes: the app loads this file from assets on first run, then prefers an updated copy from the user-editable file in its private data dir. Matching is case-insensitive and accent-insensitive; entries under 'text' match visible text or content descriptions of nodes in a SystemUI window; entries under 'windowTitles' match the window title reported by TYPE_WINDOW_STATE_CHANGED events from SystemUI.",
+  "packages": ["com.android.systemui"],
+  "windowTitles": [
+    "com.android.systemui.power.PowerDialog",
+    "com.android.systemui.globalactions.GlobalActionsDialog",
+    "com.android.systemui.globalactions.GlobalActionsComponent",
+    "PowerDialog",
+    "GlobalActionsDialog",
+    "globalactions",
+    "power menu"
+  ],
+  "text": [
+    { "lang": "en", "values": ["Power off", "Restart", "Shut down", "Power menu", "Emergency", "Lockdown mode", "Lockdown"] },
+    { "lang": "ur", "values": ["دوبارہ چالیں", "ری سٹارٹ", "بجلی بند کریں", "ایمرجنسی"] },
+    { "lang": "hi", "values": ["पावर बंद करें", "रीस्टार्ट", "फिर से चालू करें", "आपातकाल"] }
+  ],
+  "minMatchScore": 1,
+  "strongKeywords": ["Power off", "Shut down", "بجلی بند کریں", "पावर बंद करें"],
+  "weakKeywords": ["Emergency", "Lockdown", "ایمرجنسی", "आपातकाल"]
+}

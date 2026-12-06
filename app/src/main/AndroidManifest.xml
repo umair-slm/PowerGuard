@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ============================================================
+         Permissions: deliberately minimal.
+         - No INTERNET permission (enforced by absence).
+         - SYSTEM_ALERT_WINDOW is NOT used: we dismiss the power menu
+           with performGlobalAction and cover with a full-screen activity.
+         ============================================================ -->
+
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:name=".PowerGuardApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PowerGuard"
+        tools:targetApi="35">
+
+        <!-- ================= Main launcher ================= -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:excludeFromRecents="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.PowerGuard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ================= PIN challenge =================
+             showWhenLocked + turnScreenOn so it can appear over the
+             lock screen; FLAG_SECURE set in code; excludeFromRecents
+             so the PIN pad never appears in Recents; singleTask so a
+             re-detection while open does not stack copies. -->
+        <activity
+            android:name=".auth.AuthActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.PowerGuard.Auth"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+
+        <!-- ============ Accessibility service ============ -->
+        <service
+            android:name=".service.PowerGuardService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Hilt generated entry point; no other components needed. -->
+    </application>
+</manifest>
